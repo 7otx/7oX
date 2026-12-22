@@ -3,7 +3,7 @@
 仓库：https://github.com/7otx/7oX
 
 请先阅读仓库 README.md 的安装说明，然后执行：
-1. 下载最新 Release 里的 7oX_v*_安装包.exe
+1. 下载最新 Release 里的 7oX_v*.exe
 2. 校验 SHA-256（当前版本：C779D88D34FDBDCDE82263E1FFAB8EEEF392F1F3E9B55AF874967F2AB5C26EE2）
 3. 使用静默参数安装：
    /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-

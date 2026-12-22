@@ -1,9 +1,9 @@
-# 7oX Windows 性能控制台
+﻿# 7oX Windows 性能控制台
 
 7oX 是一个 Windows 10 / 11 64 位游戏与系统性能调优工具，提供概览、游戏库、核心调度、内存清理、系统调优和三角洲调优等功能。
 
 - 当前版本：v1.11.8
-- 安装包：7oX_v1.11.8_安装包.exe
+- 安装包：7oX_v1.11.8_.exe
 - 系统要求：Windows 10 / 11 64 位
 - 使用方式：免费使用
 
@@ -11,7 +11,7 @@
 
 1. 打开 GitHub Releases：
    https://github.com/7otx/7oX/releases/latest
-2. 下载最新安装包 `7oX_v*_安装包.exe`
+2. 下载最新安装包 `7oX_v*.exe`
 3. 运行安装包并按提示完成安装
 4. 从桌面 7oX 快捷方式启动
 
@@ -31,7 +31,7 @@
 仓库：https://github.com/7otx/7oX
 
 请先阅读仓库 README.md 的安装说明，然后执行：
-1. 下载最新 Release 里的 7oX_v*_安装包.exe
+1. 下载最新 Release 里的 7oX_v*.exe
 2. 校验 SHA-256（见 README 当前版本校验值）
 3. 使用静默参数安装：
    /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-
@@ -56,7 +56,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 
 ## 当前版本校验值
 
-安装包：`7oX_v1.11.8_安装包.exe`
+安装包：`7oX_v1.11.8_.exe`
 
 SHA-256：
 
@@ -73,7 +73,7 @@ C779D88D34FDBDCDE82263E1FFAB8EEEF392F1F3E9B55AF874967F2AB5C26EE2
 ```powershell
 $repo = "7otx/7oX"
 $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases/latest" -Headers @{ "User-Agent" = "7oX-Installer" }
-$asset = $release.assets | Where-Object { $_.name -like "7oX_v*_安装包.exe" } | Select-Object -First 1
+$asset = $release.assets | Where-Object { $_.name -like "7oX_v*.exe" } | Select-Object -First 1
 $path = Join-Path $env:TEMP $asset.name
 Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $path -UseBasicParsing
 Start-Process -FilePath $path -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/SP-" -Wait

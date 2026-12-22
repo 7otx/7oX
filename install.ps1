@@ -14,7 +14,7 @@ $headers = @{ "User-Agent" = "7oX-Installer" }
 $api = "https://api.github.com/repos/$Repo/releases/latest"
 Write-Host "正在读取最新 Release：$api"
 $release = Invoke-RestMethod -Uri $api -Headers $headers -TimeoutSec 30
-$asset = $release.assets | Where-Object { $_.name -like "7oX_v*_安装包.exe" } | Select-Object -First 1
+$asset = $release.assets | Where-Object { $_.name -like "7oX_v*.exe" } | Select-Object -First 1
 if (-not $asset) {
     $asset = $release.assets | Where-Object { $_.name -like "7oX_*.exe" } | Select-Object -First 1
 }
@@ -31,12 +31,16 @@ try {
     $checksumAsset = $release.assets | Where-Object { $_.name -eq "checksums.txt" } | Select-Object -First 1
     if ($checksumAsset) {
         $checksumText = (Invoke-WebRequest -Uri $checksumAsset.browser_download_url -UseBasicParsing -TimeoutSec 30).Content
+        $allHashes = @()
         foreach ($line in ($checksumText -split "`r?`n")) {
             if ($line -match '^([0-9A-Fa-f]{64})\s+\*?(.+)$') {
                 $name = $Matches[2].Trim()
-                if ($name -eq $asset.name) { $expected = $Matches[1].ToUpperInvariant(); break }
+                $hash = $Matches[1].ToUpperInvariant()
+                $allHashes += $hash
+                if ($name -eq $asset.name) { $expected = $hash; break }
             }
         }
+        if (-not $expected -and $allHashes.Count -eq 1) { $expected = $allHashes[0] }
     }
 
     if ($expected) {
